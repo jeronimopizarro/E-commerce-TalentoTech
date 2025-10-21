@@ -16,9 +16,18 @@ public class Pedido {
         return total;
     }
 
-    public void agregarLinea(Producto producto, int cantidad) {
+    public void agregarLinea(Producto producto, int cantidad) throws StockInsuficienteException{
+
+        if(cantidad > producto.getStock()){
+            throw new StockInsuficienteException(
+                    "Stock insuficiente. Disponible: " + producto.getStock() + ", solicitado: " + cantidad
+            );
+        }
+
         LineaPedido detalle = new LineaPedido(producto, cantidad, producto.getPrecio());
         detalles.add(detalle);
+
+        producto.setStock(producto.getStock() - cantidad);
     }
 
     public ArrayList<LineaPedido> getDetalles() {

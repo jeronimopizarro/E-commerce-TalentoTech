@@ -1,8 +1,9 @@
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws StockInsuficienteException {
         int opcionElegida = 0;
         Scanner scanner = new Scanner(System.in);
         ArrayList<Producto> productos = new ArrayList<>();
@@ -59,15 +60,20 @@ public class Main {
     }
 
     private static void crearProducto(Scanner scanner, ArrayList<Producto> productos) {
-        System.out.println("Ingrese el nombre del producto");
-        String nombre = scanner.next();
-        System.out.println("Ingrese el precio del producto");
-        double precio = scanner.nextDouble();
-        System.out.println("Ingrese el stock del producto");
-        int stock = scanner.nextInt();
-        Producto producto = new Producto(nombre, precio, stock);
-        productos.add(producto);
-        System.out.println("Producto agregado correctamente");
+        try {
+            System.out.println("Ingrese el nombre del producto");
+            String nombre = scanner.next();
+            System.out.println("Ingrese el precio del producto");
+            double precio = scanner.nextDouble();
+            System.out.println("Ingrese el stock del producto");
+            int stock = scanner.nextInt();
+            Producto producto = new Producto(nombre, precio, stock);
+            productos.add(producto);
+            System.out.println("Producto agregado correctamente");
+        }catch (InputMismatchException e) {
+            System.out.println("Error: debe ingresar un número valido para precio o stock");
+            scanner.nextLine();
+        }
     }
 
     private static void listarProductos(ArrayList<Producto> productos) {
@@ -184,7 +190,7 @@ public class Main {
         }
     }
 
-    private static Pedido crearPedido(ArrayList<Producto> productos, Scanner scanner) {
+    private static Pedido crearPedido(ArrayList<Producto> productos, Scanner scanner) throws StockInsuficienteException {
         Pedido pedido = new Pedido();
         String continuar = "";
 
@@ -208,7 +214,6 @@ public class Main {
 
             // Agregamos el producto al pedido y le descontamos el stock
             pedido.agregarLinea(productoSeleccionado, cantidad);
-            productoSeleccionado.setStock(productoSeleccionado.getStock() - cantidad);
 
             System.out.println("Producto agregado al pedido.");
             System.out.println("¿Desea agregar otro producto? (s/n)");
